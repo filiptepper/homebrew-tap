@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "gemini-bar-limit" do
-  version "0.1.0"
-  sha256 "790ba5e1f255e7d666bccc820f11fed1e69442d475239dade30c4348cd3daff1"
+  version "0.1.1"
+  sha256 "e5e27651ede37a264b6730aa2d6ce66e7b7be15a1bcba7ef771759f9169af859"
 
   url "https://github.com/filiptepper/gemini-bar-limit/releases/download/v#{version}/GeminiBarLimit-#{version}-macOS.zip"
   name "GeminiBarLimit"
@@ -22,8 +22,6 @@ cask "gemini-bar-limit" do
   zap trash: "~/Library/Preferences/dev.local.geminibarlimit.plist"
 
   caveats <<~EOS
-    GeminiBarLimit is not notarized by Apple. On first launch macOS may block it:
-    open System Settings > Privacy & Security and choose "Open Anyway".
-    It requires Antigravity CLI (`agy`) to be installed and signed in.
+    GeminiBarLimit requires Antigravity CLI (`agy`) to be installed and signed in.
   EOS
 end
