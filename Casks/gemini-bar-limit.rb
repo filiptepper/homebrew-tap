@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "gemini-bar-limit" do
-  version "0.1.1"
-  sha256 "e5e27651ede37a264b6730aa2d6ce66e7b7be15a1bcba7ef771759f9169af859"
+  version "0.1.2"
+  sha256 "99bd076d238e8ab27c74ef0fd61f4e0d4478fae76ffc5e309bdd59ce461f26e8"
 
   url "https://github.com/filiptepper/gemini-bar-limit/releases/download/v#{version}/GeminiBarLimit-#{version}-macOS.zip"
   name "GeminiBarLimit"
