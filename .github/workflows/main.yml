@@ -1,20 +1,26 @@
-name: brew test-bot
+name: Homebrew Tap CI
+
 on:
   push:
-    branches: master
-  pull_request: []
+    branches: [master]
+  pull_request:
+    branches: [master]
+
 jobs:
-  test-bot:
+  audit:
     runs-on: macos-latest
     steps:
-      - name: Set up Git repository
-        uses: actions/checkout@v2
-      - name: Run brew test-bot
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Lint and audit casks
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
-          set -e
-          brew update
-          HOMEBREW_TAP_DIR="/usr/local/Homebrew/Library/Taps/filiptepper/homebrew-tap"
-          mkdir -p "$HOMEBREW_TAP_DIR"
-          rm -rf "$HOMEBREW_TAP_DIR"
-          ln -s "$PWD" "$HOMEBREW_TAP_DIR"
-          brew test-bot
+          TAP_LINK="$(brew --repository)/Library/Taps/filiptepper/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_LINK")"
+          rm -rf "$TAP_LINK"
+          ln -s "$PWD" "$TAP_LINK"
+          for cask in Casks/*.rb; do
+            [ -f "$cask" ] || continue
+            brew style "$cask"
+            brew audit --cask --online "filiptepper/tap/$(basename "$cask" .rb)"
+          done
