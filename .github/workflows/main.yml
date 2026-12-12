@@ -19,6 +19,7 @@ jobs:
           mkdir -p "$(dirname "$TAP_LINK")"
           rm -rf "$TAP_LINK"
           ln -s "$PWD" "$TAP_LINK"
+          brew trust filiptepper/tap
           for cask in Casks/*.rb; do
             [ -f "$cask" ] || continue
             brew style "$cask"
